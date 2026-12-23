@@ -86,15 +86,11 @@ export const CartDrawer = ({ onOpenCheckout }) => {
                   key={item.cartItemId}
                   className="p-3 rounded-xl bg-smoke-850 border border-slate-800 flex gap-3 items-center"
                 >
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="w-16 h-16 rounded-lg object-cover bg-smoke-900 shrink-0 border border-slate-700/60"
-                  />
+                  {item.image ? <img src={item.image} alt={item.name} className="w-16 h-16 rounded-lg object-cover bg-smoke-900 shrink-0 border border-slate-700/60" /> : <div className="w-16 h-16 rounded-lg bg-smoke-900 shrink-0 border border-slate-700/60 flex items-center justify-center text-amber-400/50"><ShoppingBag size={20}/></div>}
 
                   <div className="flex-1 min-w-0">
                     <div className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">
-                      {item.brand}
+                      {item.subsection || item.sectionName}
                     </div>
                     <h5 className="text-xs sm:text-sm font-bold text-white truncate">
                       {item.name}

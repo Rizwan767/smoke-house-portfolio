@@ -691,11 +691,7 @@ export const AdminDashboard = () => {
                               <tr key={p.id} className="hover:bg-smoke-900/50 transition">
                                 <td className="py-3 px-4">
                                   <div className="flex items-center gap-3">
-                                    <img
-                                      src={p.image || ""}
-                                      alt={p.name}
-                                      className="w-10 h-10 rounded-xl object-contain bg-smoke-900 border border-slate-800 p-1 shrink-0"
-                                    />
+                                    {p.image ? <img src={p.image} alt={p.name} className="w-10 h-10 rounded-xl object-contain bg-smoke-900 border border-slate-800 p-1 shrink-0" /> : <div className="w-10 h-10 rounded-xl bg-smoke-900 border border-slate-800 shrink-0 flex items-center justify-center text-amber-400/50"><Package size={18}/></div>}
                                     <div>
                                       <div className="font-extrabold text-white text-xs">
                                         {p.name}
